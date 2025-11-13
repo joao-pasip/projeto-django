@@ -1,4 +1,4 @@
-from funcionario.models import Funcionarios
+from funcionario.models import Funcionario
 
 # # Criar e salvar um novo funcionário
 # funcionarios = Funcionarios(
@@ -12,5 +12,4 @@ from funcionario.models import Funcionarios
 
 # print("Funcionário salvo com sucesso:", funcionarios.nome, funcionarios.sobrenome)
 
-funcionario = Funcionarios.objectos.get(id=2)
-
+funcionario = Funcionario.objectos.get(id=2)

@@ -2,6 +2,6 @@ from django.contrib import admin
 
 # Register your models here.
 
-from funcionario.models import Funcionarios
+from funcionario.models import Funcionario
 
-admin.site.register(Funcionarios)
+admin.site.register(Funcionario)

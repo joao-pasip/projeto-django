@@ -1,38 +1,43 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from funcionario.models import Funcionarios
+from funcionario.models import Funcionario
 
 # Create your views here.
 
 
 def index(request):
-    return render(request, 'website/index.html')
+    return render(request, "website/index.html")
+
 
 def listar_funcionarios(request):
-    funcionarios = Funcionarios.objetos.all()
+    funcionarios = Funcionario.objects.all()
     contexto = {"funcionarios": funcionarios}
-    return render(request, 'website/funcionarios.html', contexto)
+    return render(request, "website/funcionarios.html", contexto)
+
 
 def detalhes_funcionario(request, id):
-    funcionario = get_object_or_404(Funcionarios, pk=id)
+    funcionario = get_object_or_404(Funcionario, pk=id)
     contexto = {"funcionario": funcionario}
-    return render(request, 'website/detalhesFuncionario.html', contexto)
+    return render(request, "website/detalhesFuncionario.html", contexto)
+
 
 def cadastrar_funcionario(request, id):
-    funcionarios = Funcionarios.objetos.all()
+    funcionario = Funcionario.objects.all()
     contexto = {"funcionario": funcionario}
-    return render(request, 'website/detalhesFuncionario.html', contexto)
+    return render(request, "website/detalhesFuncionario.html", contexto)
+
 
 def editar_funcionario(request, id):
-    funcionarios = Funcionarios.objetos.all()
+    funcionario = Funcionario.objects.all()
     contexto = {"funcionario": funcionario}
-    return render(request, 'website/detalhesFuncionario.html', contexto)
+    return render(request, "website/detalhesFuncionario.html", contexto)
 
 
 def excluir_funcionario(request, id):
-    funcionario = get_object_or_404(Funcionarios, pk=id)
+    funcionario = get_object_or_404(Funcionario, pk=id)
     # Exclusão imediata sem confirmação:
     funcionario.delete()
-    return redirect('website:listar')
+    return redirect("website:listar")
+
 
 # def excluir_funcionario(request, id):
 #     funcionario = get_object_or_404(Funcionarios, pk=id)
